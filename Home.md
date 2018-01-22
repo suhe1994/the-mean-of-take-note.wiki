@@ -10,4 +10,4 @@
 > 1. git commit -m "add images file"
 > 1. git push
 
-* **在wiki中引用图片**：在用导入图片后地址栏写上> (image/1.jpeg)
+* **在wiki中引用图片**：在用导入图片后地址栏写上**(image/1.jpeg)**
