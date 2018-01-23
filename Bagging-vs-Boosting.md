@@ -17,7 +17,7 @@
 > 1. 包外估计。使用剩下的样本作为验证集进行包外估计
 
 ## 2，Boosting
-![Boosting图示](https://mmbiz.qpic.cn/mmbiz_jpg/0vU1ia3htaaNZQzoIUFOxc1OlswJs9dPLy237DnAHhLtTm10II4QlW8Ph0xHCgZQ36CVW1GqMOEWicLpc8SPlGZw/?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1)
+![Boosting图示：](https://mmbiz.qpic.cn/mmbiz_jpg/0vU1ia3htaaNZQzoIUFOxc1OlswJs9dPLy237DnAHhLtTm10II4QlW8Ph0xHCgZQ36CVW1GqMOEWicLpc8SPlGZw/?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1)
 > * Boosting是指个体学习器之间存在强依赖关系，必须串行序列化生成的集成学习方法。Boosting意味提升，意思是希望将每个弱学习器提升为强学习器。
 > * **工作机制如下**
 > > 1. 先从初始训练集中学习得到一个基学习器。
@@ -32,6 +32,7 @@
 > * **而Boosting主要关注于降低偏差(low bias)**
 > * **对于这个的理解可以参考[这里](http://blog.csdn.net/shenxiaoming77/article/details/53894973)**
 ##  方差和偏差总结：
+![模型线性集成后的期望和方差：](http://images2015.cnblogs.com/blog/927391/201607/927391-20160716145131217-650617034.png)
 > 1. 模型的偏差：简单来说，就是模型在训练集上的准确度
 > 1. 模型的方差：模型是随机变量。不管真实模型在不在我们的训练模型空间中，由于我们不可能拿到所有的数据，如果拿到的数据不是那么具有代表性，那么不同的数据训练出来的模型参数就会不同。然后用这个模型去做预测，结果也就会和真实值之间有差异。这就是方差的来源。表现为模型的不稳定。
 > 1. 我们认为方差越大的模型越容易过拟合。这个原因是，可能模型学到偏远点做了很多牺牲，那就导致过拟合训练数据，方差较大。
@@ -45,7 +46,7 @@
 > 1. 对于Bagging来说，主要是靠降低方差来提升预测精度。［其集成后偏差变化不大］
 ***
 ### Boosting集成中偏差和方差的变化
-
+![集成后整体模型的期望和方差的计算方式：](http://images2015.cnblogs.com/blog/927391/201607/927391-20160717142500264-1717908455.png)
 > 1. Boosting模型中的基模型必须为弱模型的原因：通过观察整体方差的表达式，我们容易发现，若基模型不是弱模型，其方差较大，则将导致整体模型的方差很大，最终无法达到防止过拟合的效果。所以其基模型必须为弱模型。
 > 1. 对于Boosting来说，基模型的训练集抽样是强相关的，则模型间的相关系数近似等于1.
 > 1. 对于Boosting来说，主要靠降低bias来提升预测精度。［其集成后方差变化不大］
